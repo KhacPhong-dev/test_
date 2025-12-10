@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="https://vivutoday.com/wp-content/uploads/2023/08/cropped-favicon-32x32.png" />
+  <title>Quản lý Đối tác</title>
+  <link rel="stylesheet" href="../css/partner-management.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <img src="https://vivutoday.com/wp-content/uploads/2023/08/logo-vivutoday-moi.png" alt="Logo Vivu" />
+    </div>
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" name="" id="" placeholder="Tìm kiếm">
+    </div>
+    <ul>
+      <li><a href="../html/account-management.html"><i class="fa-regular fa-user"></i> Tài khoản</a></li>
+      <li><a href="../html/adminWriter.html"><i class="fa-regular fa-newspaper"></i> Bài viết</a></li>
+      <li class="active"><a href="#"><i class="fa-regular fa-handshake"></i> Đối tác</a></li>
+    </ul>
+    <div class="account">
+      <div class="avt">
+        <p>H</p>
+      </div>
+      <div class="info">
+        <div>Nguyễn Khắc Phong</div>
+        <div>phongnk@gmail.com</div>
+      </div>
+      <i class="fa-solid fa-arrow-right-from-bracket"></i>
+    </div>
+  </div>
+
+  <div class="content">
+    <h3><i class="fa-solid fa-house"></i> Danh sách đối tác</h3>
+    <div class="header">
+      <div><h2>Danh sách đối tác</h2></div>
+      <div class="function">
+        <button>Tải danh sách</button>
+        <button>Nhập từ file</button>
+        <button>+ Thêm đối tác</button>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tên công ty</th>
+          <th>Người liên hệ</th>
+          <th>Email</th>
+          <th>Số điện thoại</th>
+          <th>Trạng thái</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Công ty TNHH Du lịch Ánh Sao</td>
+          <td>Trần Văn Hùng</td>
+          <td>anhsaotour@gmail.com</td>
+          <td>0987654321</td>
+          <td><span class="status green">Đang hợp tác</span></td>
+          <td><i class="fa-solid fa-trash-can delete-btn"></i></td>
+          <td><i class="fa-solid fa-pen edit-btn"></i></td>
+        </tr>
+        <tr>
+          <td>Công ty CP Lữ hành Việt</td>
+          <td>Nguyễn Thị Mai</td>
+          <td>luhanhviet@gmail.com</td>
+          <td>0912345678</td>
+          <td><span class="status orange">Tạm dừng</span></td>
+          <td><i class="fa-solid fa-trash-can delete-btn"></i></td>
+          <td><i class="fa-solid fa-pen edit-btn"></i></td>
+        </tr>
+        <tr>
+          <td>Công ty TNHH Vận tải Nam Phong</td>
+          <td>Lê Minh Tuấn</td>
+          <td>namphong@gmail.com</td>
+          <td>0935123456</td>
+          <td><span class="status green">Đang hợp tác</span></td>
+          <td><i class="fa-solid fa-trash-can delete-btn"></i></td>
+          <td><i class="fa-solid fa-pen edit-btn"></i></td>
+        </tr>
+        <tr>
+          <td>Công ty Du lịch Biển Xanh</td>
+          <td>Phạm Hồng Anh</td>
+          <td>bienxanh@gmail.com</td>
+          <td>0978123456</td>
+          <td><span class="status green">Đang hợp tác</span></td>
+          <td><i class="fa-solid fa-trash-can delete-btn"></i></td>
+          <td><i class="fa-solid fa-pen edit-btn"></i></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="7" style="text-align: center;">
+            <div class="pagination">
+              <button>Prev</button>
+              <span>Trang 1</span>
+              <button>Next</button>
+            </div>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <!-- modal thêm -->
+  <div class="modal" id="add-modal" style="display: none">
+    <div class="modal-content">
+      <h3>Thêm đối tác</h3>
+      <form id="add-account-form">
+        <input type="text" name="name" placeholder="Tên công ty">
+        <div class="error-message"></div>
+        <input type="text" name="contact" placeholder="Người liên hệ">
+        <div class="error-message"></div>
+        <input type="email" name="email" placeholder="Email">
+        <div class="error-message"></div>
+        <input type="text" name="phone" placeholder="Số điện thoại">
+        <div class="error-message"></div>
+        <select name="status">
+          <option value="" disabled selected>Chọn trạng thái</option>
+          <option value="Đang hợp tác">Đang hợp tác</option>
+          <option value="Tạm dừng">Tạm dừng</option>
+        </select>
+        <div class="error-message"></div>
+        <div class="modal-buttons">
+          <button type="submit">Thêm</button>
+          <button type="button" class="cancel-btn">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- modal sửa -->
+  <div class="modal" id="edit-modal" style="display: none">
+    <div class="modal-content">
+      <h3>Sửa đối tác</h3>
+      <form id="edit-account-form">
+        <input type="text" name="name" placeholder="Tên công ty">
+        <div class="error-message"></div>
+        <input type="text" name="contact" placeholder="Người liên hệ">
+        <div class="error-message"></div>
+        <input type="email" name="email" placeholder="Email">
+        <div class="error-message"></div>
+        <input type="text" name="phone" placeholder="Số điện thoại">
+        <div class="error-message"></div>
+        <select name="status">
+          <option value="" disabled selected>Chọn trạng thái</option>
+          <option value="Đang hợp tác">Đang hợp tác</option>
+          <option value="Tạm dừng">Tạm dừng</option>
+        </select>
+        <div class="error-message"></div>
+        <div class="modal-buttons">
+          <button type="submit">Lưu</button>
+          <button type="button" class="cancel-btn">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="success-message" class="success-message"></div>
+  <script src="../js/partner-management.js"></script>
+</body>
+</html>

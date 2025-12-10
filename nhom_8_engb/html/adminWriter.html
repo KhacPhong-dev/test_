@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="https://vivutoday.com/wp-content/uploads/2023/08/cropped-favicon-32x32.png" />
+  <title>Quản lý Bài viết</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/adminWriter.css">
+</head>
+<body>
+ <!-- Sidebar -->
+<div class="sidebar">
+  <div>
+    <img src="https://vivutoday.com/wp-content/uploads/2023/08/logo-vivutoday-moi.png" alt="Logo Vivu" />
+  </div>
+
+  <div class="search-box">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" id="searchInput" placeholder="Tìm kiếm..." />
+  </div>
+
+  <ul>
+    <li><a href="/html/account-management.html"><i class="fa-regular fa-user"></i> Tài khoản</a></li>
+    <li class="active"><a href="/html/adminWriter.html"><i class="fa-regular fa-newspaper"></i> Bài viết</a></li>
+    <li><a href="/html/partner-management.html"><i class="fa-regular fa-handshake"></i> Đối tác</a></li>
+  </ul>
+
+  <div class="account">
+    <div class="avt">
+      <p>H</p>
+    </div>
+    <div class="info">
+      <div>Nguyễn Khắc Phong</div>
+      <div>phongdan@gmail.com</div>
+    </div>
+    <i class="fa-solid fa-arrow-right-from-bracket" id="logoutBtn"></i>
+  </div>
+</div>
+
+<!-- Xác nhận đăng xuất -->
+<div class="logout-confirm" id="logoutConfirm">
+  <div class="logout-box">
+    <p>Xác nhận đăng xuất</p>
+    <p>Bạn có chắc chắn muốn đăng xuất không ?</p>
+    <div class="buttons">
+      <button id="confirmLogout">Đăng xuất</button>
+      <button id="cancelLogout">Huỷ</button>
+    </div>
+  </div>
+</div>
+  <div class="content">
+    <div><h3><i class="fa-solid fa-book"></i> Danh sách bài viết</h3></div>
+    <div class="header">
+      <h2>Danh sách bài viết</h2>
+      <div>
+        <button class="btn">+ Thêm bài viết</button>
+      </div>
+    </div>
+
+    <table>
+      <thead class="header2">
+        <tr>
+          <th>Tiêu đề</th>
+          <th>Mô tả</th>
+          <th>Hình ảnh</th>
+          <th>Người đăng</th>
+          <th>Ngày đăng</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="postTableBody"></tbody>
+    </table>
+    <div id="pagination" class="pagination">
+      <button id="prevBtn" class="page-btn" disabled>Prev</button>
+      <span id="pageNum" class="page-number active">Trang 1</span>
+      <button id="nextBtn" class="page-btn">Next</button>
+    </div>
+  </div>
+
+  <!-- Modal form -->
+<div id="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1000;">
+<form id="postForm" style="background:white; padding:20px; border-radius:8px; width:400px;" >
+<h3 id="formTitle">Thêm bài viết</h3>
+<br>
+<label class="title">Tiêu đề</label>
+<input type="text" id="title" class="input" style="width:100%;" />
+<div class="error" id="titleError"></div><br/>
+
+<label class="title">Mô tả</label>
+<textarea id="desc" class="input" style="width:100%;"></textarea>
+<div class="error" id="descError"></div><br/>
+
+<label class="title">URL hình ảnh</label>
+<input type="text" id="img" class="input" style="width:100%;" />
+<div class="error" id="imgError"></div><br/>
+
+<label class="title">Người đăng</label>
+<input type="text" id="author" class="input" style="width:100%;" />
+<div class="error" id="authorError"></div><br/>
+
+<label class="title">Ngày đăng</label>
+<input type="date" id="date" name="date" class="input" style="width:100%;" />
+<div class="error" id="dateError"></div><br/>
+
+
+<div style="margin-top:15px; text-align:right;">
+  <button type="button" id="cancelBtn" class="btn" style="background:gray;">Huỷ</button>
+  <button type="submit" class="btn">Lưu</button>
+</div>
+</form>
+</div>
+
+<!-- Modal xác nhận xoá -->
+<div id="deleteModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1000;">
+  <div style="background:white; padding:20px; border-radius:8px; width:300px;">
+    <h3 style="margin-bottom: 10px;">Xác nhận xoá</h3>
+    <p>Bạn có chắc chắn muốn xoá bài viết này?</p>
+    <div style="margin-top:15px; text-align:right;">
+      <button id="cancelDelete" class="btn" style="background:gray;">Huỷ</button>
+      <button id="confirmDelete" class="btn" style="background:red;">Xoá</button>
+    </div>
+  </div>
+</div>
+<div id="successModal" style="display:none; position:fixed; top:20px; left:50%; transform:translateX(-50%);
+  background: #d4edda; color: red; padding: 15px 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); z-index:1000;">
+  Đã xoá thành công
+</div>
+
+<!-- Modal xác nhận sửa -->
+<div id="addModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1000;">
+  <div style="background:white; padding:20px; border-radius:8px; width:300px;">
+    <h3 style="margin-bottom: 10px;">Xác nhận sửa bài viết</h3>
+    <p>Bạn có chắc chắn muốn sửa bài viết này?</p>
+    <div style="margin-top:15px; text-align:right;">
+      <button id="cancelAdd" class="btn" style="background:gray;">Huỷ</button>
+      <button id="confirmAdd" class="btn" style="background:rgb(72, 244, 25);">Sửa</button>
+    </div>
+  </div>
+</div>
+<div id="successModalEdit" style="display:none; position:fixed; top:20px; left:50%; transform:translateX(-50%);
+  background: #d4edda; color: rgb(72, 244, 25);; padding: 15px 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); z-index:1000;">
+  Đã sửa thành công
+</div>
+</body>
+<script src="/js/adminWriter.js"></script>
+</html>

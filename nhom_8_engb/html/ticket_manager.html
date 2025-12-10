@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="https://vivutoday.com/wp-content/uploads/2023/08/cropped-favicon-32x32.png" />
+  <title>Đặt Vé</title>
+  <link rel="stylesheet" href="../css/ticket_manager.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+  <style>
+    .modal-body .confirmation {
+      font-size: 16px;
+      line-height: 1.5;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-body .form-group {
+      margin-bottom: 15px;
+    }
+
+    .modal-body .form-group label {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .modal-body .form-group input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #dee2e6;
+    }
+
+    .modal-body .success-message {
+      font-size: 16px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .modal-body .success-message strong {
+      color: #3085d6;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="background">
+      <div class="top-bar">
+        <div>
+          <i class="fa-solid fa-bus-simple" style="color: #ffffff"></i> Hệ
+          thống Đặt vé Xe Toàn Quốc
+        </div>
+        <div class="contact">
+          <i class="fa-solid fa-envelope" style="color: #ffffff"></i>
+          info.vivutoday@gmail.com |
+          <i class="fa-solid fa-phone" style="color: #ffffff"></i> 1900 0152
+        </div>
+      </div>
+    </div>
+    <div class="navba">
+      <div style="width: 20%">
+        <img src="../asets/images/logoxin.png" alt="" class="logo" />
+      </div>
+      <div class="nav-links">
+        <ul>
+          <li class="this-page">TRANG CHỦ</li>
+          <li>GIỚI THIỆU</li>
+          <li>THÔNG TIN NHÀ XE</li>
+          <li>BẾN XE</li>
+          <li>TUYẾN ĐƯỜNG</li>
+          <li>KIỂM TRA VÉ</li>
+        </ul>
+      </div>
+      <div style="width: 15%">
+        <div class="search-icon desktop-search">
+          <a href=""><i class="fa-solid fa-magnifying-glass" style="color: #ffffff"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="content">
+    <h1 id="route-title">Điểm Khởi Hành Đến Điểm Đến</h1>
+    <div class="nooooooooo">
+      <div class="departure_point">
+        <label for="departure_point_select">Điểm Khởi Hành</label>
+        <select id="departure_point_select" onchange="updateDeparturePoint()">
+          <option value="" disabled>Chọn Điểm Khởi Hành</option>
+          <optgroup label="Tỉnh - Thành Phố">
+            <option value="Hà Nội">Hà Nội</option>
+            <option value="Hải Phòng">Hải Phòng</option>
+            <option value="Bắc Ninh">Bắc Ninh</option>
+            <option value="Mộc Châu">Mộc Châu</option>
+            <option value="Hồ Chí Minh">Hồ Chí Minh</option>
+            <option value="Đà Nẵng">Đà Nẵng</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="destination_point">
+        <label for="destination_point_select">Điểm Đến</label>
+        <select id="destination_point_select" onchange="updateDestinationPoint()">
+          <option value="" disabled>Chọn Điểm Đến</option>
+          <optgroup label="Tỉnh - Thành Phố"></optgroup>
+          <option value="Hà Nội">Hà Nội</option>
+          <option value="Đà Nẵng">Đà Nẵng</option>
+          <option value="Hồ Chí Minh">Hồ Chí Minh</option>
+          <option value="Hải Phòng">Hải Phòng</option>
+          <option value="Mộc Châu">Mộc Châu</option>
+          <option value="Bắc Ninh">Bắc Ninh</option>
+        </select>
+      </div>
+      <div class="departure_date" tabindex="0" aria-label="Ngày Khởi Hành">
+        <strong>Ngày Khởi Hành</strong>
+        <div class="icon-text">
+          <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+          <input id="datepicker" type="text" placeholder="Chọn Ngày Khởi Hành" />
+        </div>
+      </div>
+      <div class="find_a_ride">
+        <button id="findBusBtn">
+          <img src="../img/search.png" />
+          <p class="find-bus">TÌM CHUYẾN XE</p>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="arrange">
+    <b>Sắp xếp theo tuyến đường</b>
+    <select name="hour" id="hour" onchange="sortTickets()">
+      <option value="hour">Giờ đi</option>
+      <option value="earliest">Sớm nhất</option>
+      <option value="latest">Muộn nhất</option>
+    </select>
+    <select name="price" id="price" onchange="sortTickets()">
+      <option value="price">Mức giá</option>
+      <option value="low">Thấp nhất</option>
+      <option value="high">Cao nhất</option>
+    </select>
+  </div>
+  <div class="list_of_trips">
+    <div class="filter-text">Bộ lọc</div>
+    <div class="filter-container">
+      <div class="filter-section">
+        <h3 class="filter-heading">Tiêu chí phổ biến</h3>
+        <div class="checkbox-item">
+          <input type="checkbox" id="discount" onchange="filterTickets()" />
+          <label for="discount">Chuyến giảm giá <span class="option-count">(0)</span></label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="vip" onchange="filterTickets()" />
+          <label for="vip">Xe VIP Limousine <span class="option-count">(0)</span></label>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3 class="filter-heading">Giờ đi</h3>
+        <div class="slider-container">
+          <input type="range" min="0" max="24" value="0" class="slider" id="departure-time"
+            oninput="updateTimeLabel(this); filterTickets()" />
+          <div class="slider-labels">
+            <span>00:00</span>
+            <span>23:59</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3 class="filter-heading">Giá vé</h3>
+        <div class="slider-container">
+          <input type="range" min="0" max="2000000" value="0" class="slider" id="price-range"
+            oninput="updatePriceLabel(this); filterTickets()" />
+          <div class="slider-labels">
+            <span>0</span>
+            <span>2.000.000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3 class="filter-heading">Nhà xe</h3>
+        <input type="text" class="search-box" id="company-search" placeholder="Tìm nhà xe"
+          oninput="filterCompanies()" />
+
+        <div class="checkbox-item">
+          <input type="checkbox" onchange="filterTickets()" />
+          <label for="vip-phương-huy-luxury">Vip Phương Huy Luxury</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" onchange="filterTickets()" />
+          <label for="nha-xe-camel-travel">Nhà xe Camel Travel</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" onchange="filterTickets()" />
+          <label for="xe-phu-quy">Xe Phú Quý</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" onchange="filterTickets()" />
+          <label for="xe-a-ba">Xe A Ba</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" onchange="filterTickets()" />
+          <label for="xuan-trang-limousine">Xuân Tráng Limousine</label>
+        </div>
+      </div>
+
+      <button class="reset-button" onclick="resetFilters()">
+        Xóa đã chọn
+      </button>
+    </div>
+    <div class="tickets-container"></div>
+  </div>
+
+
+  <!-- Modal Xác Nhận Đặt Vé -->
+  <div class="modal fade" id="confirmBookingModal" tabindex="-1" aria-labelledby="confirmBookingModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmBookingModalLabel">
+            Xác nhận đặt vé
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">Bạn có chắc chắn muốn đặt vé không?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Hủy
+          </button>
+          <button type="button" class="btn btn-primary" id="bookBtn">
+            Có
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Chọn Phương Thức Thanh Toán -->
+  <div class="modal fade" id="paymentMethodModal" tabindex="-1" aria-labelledby="paymentMethodModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="paymentMethodModalLabel">
+            Chọn phương thức thanh toán
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="paymentMethod" class="form-label">Phương thức thanh toán</label>
+            <select class="form-select" id="paymentMethod">
+              <option value="qr_code">Mã QR</option>
+              <option value="credit_card">Thẻ tín dụng</option>
+              <option value="bank_transfer">Chuyển khoản ngân hàng</option>
+              <option value="at_bus_company">Thanh toán tại nhà xe</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Hủy
+          </button>
+          <button type="button" class="btn btn-primary" id="confirmPaymentMethodBtn">
+            Tiếp tục
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Nhập Số Điện Thoại -->
+  <div class="modal fade" id="phoneModal" tabindex="-1" aria-labelledby="phoneModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="phoneModalLabel">Nhập số điện thoại</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="phone" class="form-label">Số điện thoại</label>
+            <input type="text" class="form-control" id="phone" placeholder="Nhập 10 số" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Hủy
+          </button>
+          <button type="button" class="btn btn-primary" id="submitPhoneBtn">
+            Xác nhận
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thanh Toán -->
+  <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="paymentModalLabel">Thanh Toán</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Mã vé: <span id="paymentTicketId"></span></p>
+          <p>Số điện thoại: <span id="paymentPhone"></span></p>
+          <p>
+            Phương thức thanh toán: <span id="selectedPaymentMethod"></span>
+          </p>
+          <p>Điểm đi: <span id="paymentFrom"></span></p>
+          <p>Điểm đến: <span id="paymentTo"></span></p>
+          <p>Ngày đi: <span id="paymentDate"></span></p>
+          <p>Số tiền: <span id="amount"></span></p>
+          <div class="mb-3 text-center" id="qrSection" style="display: none">
+            <p>Quét mã QR để thanh toán:</p>
+            <img id="qrImage"
+              src="https://img.vietqr.io/image/MB-0000860580919-compact.png?amount=500000&addInfo=Ung%20ho%20du%20an&accountName=Nguyen%20Van%20A "
+              alt="Mã QR Thanh Toán" width="450px" height="450px" />
+          </div>
+          <div class="mb-3" id="creditCardSection" style="display: none">
+            <label for="cardNumber" class="form-label">Số thẻ</label>
+            <input type="text" class="form-control" id="cardNumber" placeholder="Nhập số thẻ" />
+          </div>
+          <div class="mb-3" id="bankTransferSection" style="display: none">
+            <p>Thông tin tài khoản ngân hàng:</p>
+            <p>Ngân hàng: Vietcombank</p>
+            <p>Số tài khoản: 1234567890</p>
+            <p>Chủ tài khoản: Công ty Xe Khách</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Hủy
+          </button>
+          <button type="button" class="btn btn-primary" id="confirmPaymentBtn">
+            Xác nhận thanh toán
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Đang Chờ Nhà Xe Xác Nhận -->
+  <div class="modal fade" id="waitingConfirmationModal" tabindex="-1" aria-labelledby="waitingConfirmationModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="waitingConfirmationModalLabel">
+            Đang chờ nhà xe xác nhận
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Đặt vé của bạn đang chờ nhà xe xác nhận.</p>
+          <p>Mã vé: <span id="waitingTicketId"></span></p>
+          <p>Số điện thoại: <span id="waitingPhone"></span></p>
+          <p>Điểm đi: <span id="waitingFrom"></span></p>
+          <p>Điểm đến: <span id="waitingTo"></span></p>
+          <p>Ngày đi: <span id="waitingDate"></span></p>
+          <p>Số tiền: <span id="waitingAmount"></span></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="confirmWaitingBtn">
+            Xác nhận
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thanh Toán Thành Công -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="successModalLabel">
+            Thanh toán thành công
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Chúc mừng! Đặt vé của bạn đã được xử lý.</p>
+          <p>Mã vé: <span id="successTicketId"></span></p>
+          <p>Số điện thoại: <span id="successPhone"></span></p>
+          <p>Điểm đi: <span id="successFrom"></span></p>
+          <p>Điểm đến: <span id="successTo"></span></p>
+          <p>Ngày đi: <span id="successDate"></span></p>
+          <p>Số tiền: <span id="successAmount"></span></p>
+          <p>Phương thức thanh toán: <span id="successMethod"></span></p>
+          <p id="successStatus"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vivu-phone-banner">
+    <img src="../img/vivu-phone-banner.png.png" />
+  </div>
+
+  <footer>
+    <div class="parent">
+      <div class="div1" style="display: flex; flex-direction: column">
+        <h4>Tin tức</h4>
+        <a>Xe Limousine - Đẳng cấp hạng thương gia thời đại mới</a>
+        <a>
+          Tổng quan các bến xe Vũng Tàu - Giới thiệu thông tin lịch trình nhà
+          xe
+        </a>
+        <a>Top 31 nhà xe limousine, xe giường nằm đi Đà Lạt</a>
+      </div>
+      <div class="div2" style="display: flex; flex-direction: column">
+        <h4>Tuyến đường</h4>
+        <a>Xe đi Buôn Mê Thuột từ Sài Gòn</a>
+        <a>Xe đi Vũng Tàu từ Sài Gòn</a>
+        <a>Xe đi Nha Trang từ Sài Gòn</a>
+        <a>Xe đi Đà Lạt từ Sài Gòn</a>
+        <a>Xe đi Sapa từ Hà Nội</a>
+        <a>Xe đi Hải Phòng từ Hà Nội</a>
+        <a>Xe đi Vinh từ Hà Nội</a>
+      </div>
+      <div class="div3" style="display: flex; flex-direction: column">
+        <h4>Xe Limousine</h4>
+        <a>Xe Limousine đi Đà Lạt từ Sài Gòn</a>
+        <a>Xe Limousine đi Vũng Tàu từ Sài Gòn</a>
+        <a>Xe Limousine đi Nha Trang từ Sài Gòn</a>
+        <a>Xe Limousine đi Hải Phòng từ Hà Nội</a>
+        <a>Xe Limousine đi Hạ Long từ Hà Nội</a>
+        <a>Xe Limousine đi Sapa Từ Hà Nội</a>
+        <a>Xe Limousine đi Quảng Ninh từ Hà Nội</a>
+      </div>
+      <div class="div4" style="display: flex; flex-direction: column">
+        <h4>Bến xe</h4>
+        <a>Bến xe Miền Đông</a>
+        <a>Bến xe Trung tâm Đà Nẵng</a>
+        <a>Bến xe Gia Lâm</a>
+        <a>Bến xe Mỹ Đình</a>
+        <a>Bến xe An Sương</a>
+        <a>Bến xe Nước Ngầm</a>
+        <a>Bến xe Miền Tây</a>
+      </div>
+      <div class="div5" style="display: flex; flex-direction: column">
+        <h4>Nhà xe</h4>
+        <a>Xe Sao Việt</a>
+        <a>Xe Hoa Mai</a>
+        <a>Xe Hạ Long Travel</a>
+        <a>Xe Quốc Đạt</a>
+        <a>Xe Thanh Bình Xanh</a>
+        <a>Xe Thiện Thành limousine</a>
+        <a>Xe Hồng Sơn Phú Yên</a>
+        <a>Xe Tiến Oanh</a>
+      </div>
+      <div class="div6" style="display: flex; flex-direction: column">
+        <a>Xe Hải Âu</a>
+        <a>Xe Chí́n Nghĩa</a>
+        <a>Xe Hưng Long</a>
+        <a>Xe Kim Mạnh Hùng</a>
+        <a>Xe Tuấn Hưng</a>
+        <a>Xe Khanh Phong</a>
+        <a>Xe An Anh (Quê Hương)</a>
+        <a>Xe Minh Quốc</a>
+      </div>
+      <div class="div7" style="display: flex; flex-direction: column">
+        <a>Xe Văn Minh</a>
+        <a>Xe Anh Tuyên</a>
+        <a>Xe Điền Linh</a>
+        <a>Xe Hạnh Cafe</a>
+        <a>Xe Tuấn Nga</a>
+        <a>Xe Ngọc Ánh Sài Gòn</a>
+        <a>Xe Hùng Cường</a>
+        <a>Xe Thuận Tiến</a>
+      </div>
+      <div class="div8" style="display: flex; flex-direction: column">
+        <h4>Về Chúng Tôi</h4>
+        <a>Giới Thiệu Vivutoday</a>
+        <a>Liên Hệ</a>
+        <a>Giá trị cốt lõi</a>
+      </div>
+      <div class="div9" style="display: flex; flex-direction: column">
+        <h4>Hỗ trợ</h4>
+        <a>Chính sách bảo mật</a>
+        <a>Chính sách điều khoản và giao dịch chung</a>
+        <a>Chính sách đổi trả và hoàn tiền</a>
+        <a>Chính sách thanh toán</a>
+        <a>Quy chế hoạt động</a>
+      </div>
+      <div class="div10" style="display: flex; flex-direction: column">
+        <h4>Liên hệ</h4>
+        <p>Hotline: <span>1900 0152</span></p>
+        <p>(Cược phí: 3.000 đồng/phút)</p>
+
+        <p>Hotline: <span>1900.996.678</span></p>
+        <p>(Cược phí: 1.000 đồng/phút)</p>
+
+        <p>Hotline: <span>1900.0179</span></p>
+        <p>Cược phí: 8000đ/phút (dịch vụ đặt vé nhanh 24/7)</p>
+      </div>
+      <div class="div11" style="display: flex; flex-direction: column">
+        <h4>Chứng nhận</h4>
+        <img src="../img/dmca_protected_15_120.png.png" alt="" width="98px" height="55.6" />
+        <img src="../img/handle_cert.png.png" alt="" width="98px" height="44.53" />
+        <img src="../img/BCT-LOGO.webp.png" alt="" width="98px" height="37.06" />
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/ticket_manager.js"></script>
+  <script>
+
+    // Xử lý khi nhấn "Có" để mở Modal chọn phương thức thanh toán
+    document.getElementById("bookBtn").addEventListener("click", function () {
+      // Đóng Modal xác nhận
+      const confirmModal = bootstrap.Modal.getInstance(
+        document.getElementById("confirmBookingModal")
+      );
+      confirmModal.hide();
+
+      // Mở Modal chọn phương thức thanh toán
+      const paymentMethodModal = new bootstrap.Modal(
+        document.getElementById("paymentMethodModal")
+      );
+      paymentMethodModal.show();
+    });
+
+    // Xử lý khi nhấn "Tiếp tục" trong Modal chọn phương thức thanh toán
+    document
+      .getElementById("confirmPaymentMethodBtn")
+      .addEventListener("click", function () {
+        const paymentMethod = document.getElementById("paymentMethod").value;
+
+        // Kiểm tra phương thức thanh toán
+        if (!paymentMethod) {
+          Swal.fire({
+            icon: "error",
+            title: "Lỗi",
+            text: "Vui lòng chọn phương thức thanh toán!",
+            confirmButtonColor: "#3085d6",
+          });
+          return;
+        }
+
+        // Đóng Modal chọn phương thức thanh toán
+        const paymentMethodModal = bootstrap.Modal.getInstance(
+          document.getElementById("paymentMethodModal")
+        );
+        paymentMethodModal.hide();
+
+        // Lưu phương thức thanh toán vào localStorage
+        localStorage.setItem("selectedPaymentMethod", paymentMethod);
+
+        // Mở Modal nhập số điện thoại
+        const phoneModal = new bootstrap.Modal(
+          document.getElementById("phoneModal")
+        );
+        phoneModal.show();
+      });
+
+    // Xử lý khi nhấn "Xác nhận" trong Modal nhập số điện thoại
+    document
+      .getElementById("submitPhoneBtn")
+      .addEventListener("click", function () {
+        const phone = document.getElementById("phone").value;
+
+        // Kiểm tra số điện thoại hợp lệ
+        if (!phone || !/^[0-9]{10}$/.test(phone)) {
+          Swal.fire({
+            icon: "error",
+            title: "Lỗi",
+            text: "Vui lòng nhập số điện thoại hợp lệ (10 chữ số)!",
+            confirmButtonColor: "#3085d6",
+          });
+          return;
+        }
+
+        // Tạo mã vé
+        const ticketId = `TICKET${Math.floor(Math.random() * 10000)
+          .toString()
+          .padStart(4, "0")}`;
+
+        // Lấy thông tin từ localStorage
+        const ticketPrice = localStorage.getItem("ticketPrice") || "100000";
+        const from = localStorage.getItem("from") || "Chưa xác định";
+        const to = localStorage.getItem("to") || "Chưa xác định";
+        const date = localStorage.getItem("date") || "Chưa xác định";
+        const paymentMethod = localStorage.getItem("selectedPaymentMethod");
+
+        // Kiểm tra giá tiền hợp lệ
+        if (isNaN(ticketPrice) || ticketPrice <= 0) {
+          Swal.fire({
+            icon: "error",
+            title: "Lỗi",
+            text: "Giá tiền không hợp lệ!",
+            confirmButtonColor: "#3085d6",
+          });
+          return;
+        }
+
+        // Lấy danh sách đặt vé từ localStorage
+        let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+        // Thêm thông tin đặt vé mới
+        const newBooking = {
+          ticketId: ticketId,
+          phone: phone,
+          price: parseInt(ticketPrice),
+          from: from,
+          to: to,
+          date: date,
+          paymentMethod: paymentMethod,
+          paymentStatus: "pending",
+        };
+        bookings.push(newBooking);
+
+        // Lưu lại vào localStorage
+        localStorage.setItem("bookings", JSON.stringify(bookings));
+
+        // Đóng Modal nhập số điện thoại
+        const phoneModal = bootstrap.Modal.getInstance(
+          document.getElementById("phoneModal")
+        );
+        phoneModal.hide();
+
+        if (paymentMethod === "at_bus_company") {
+          // Hiển thị Modal đang chờ nhà xe xác nhận
+          document.getElementById("waitingTicketId").textContent = ticketId;
+          document.getElementById("waitingPhone").textContent = phone;
+          document.getElementById("waitingFrom").textContent = from;
+          document.getElementById("waitingTo").textContent = to;
+          document.getElementById("waitingDate").textContent = date;
+          document.getElementById("waitingAmount").textContent =
+            parseInt(ticketPrice).toLocaleString("vi-VN") + " VND";
+          const waitingModal = new bootstrap.Modal(
+            document.getElementById("waitingConfirmationModal")
+          );
+          waitingModal.show();
+        } else {
+          // Hiển thị Modal thanh toán
+          document.getElementById("paymentTicketId").textContent = ticketId;
+          document.getElementById("paymentPhone").textContent = phone;
+          document.getElementById("paymentFrom").textContent = from;
+          document.getElementById("paymentTo").textContent = to;
+          document.getElementById("paymentDate").textContent = date;
+          document.getElementById("amount").textContent =
+            parseInt(ticketPrice).toLocaleString("vi-VN") + " VND";
+          document.getElementById("selectedPaymentMethod").textContent =
+            paymentMethod === "qr_code"
+              ? "Mã QR"
+              : paymentMethod === "credit_card"
+                ? "Thẻ tín dụng"
+                : paymentMethod === "bank_transfer"
+                  ? "Chuyển khoản ngân hàng"
+                  : "Thanh toán tại nhà xe";
+
+          // Hiển thị hoặc ẩn các phần dựa trên phương thức thanh toán
+          const qrSection = document.getElementById("qrSection");
+          const creditCardSection =
+            document.getElementById("creditCardSection");
+          const bankTransferSection = document.getElementById(
+            "bankTransferSection"
+          );
+
+          qrSection.style.display =
+            paymentMethod === "qr_code" ? "block" : "none";
+          creditCardSection.style.display =
+            paymentMethod === "credit_card" ? "block" : "none";
+          bankTransferSection.style.display =
+            paymentMethod === "bank_transfer" ? "block" : "none";
+
+          const paymentModal = new bootstrap.Modal(
+            document.getElementById("paymentModal")
+          );
+          paymentModal.show();
+        }
+      });
+
+    // Xử lý khi nhấn "Xác nhận thanh toán" trong Modal thanh toán
+    document
+      .getElementById("confirmPaymentBtn")
+      .addEventListener("click", function () {
+        const ticketId =
+          document.getElementById("paymentTicketId").textContent;
+        const paymentMethod = localStorage.getItem("selectedPaymentMethod");
+        const ticketPrice = localStorage.getItem("ticketPrice") || "100000";
+        const phone = document.getElementById("paymentPhone").textContent;
+        const from = document.getElementById("paymentFrom").textContent;
+        const to = document.getElementById("paymentTo").textContent;
+        const date = document.getElementById("paymentDate").textContent;
+
+        // Cập nhật trạng thái thanh toán trong localStorage
+        let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+        const booking = bookings.find((b) => b.ticketId === ticketId);
+        if (booking) {
+          booking.paymentStatus = "completed";
+          localStorage.setItem("bookings", JSON.stringify(bookings));
+        }
+
+        // Đóng Modal thanh toán
+        const paymentModal = bootstrap.Modal.getInstance(
+          document.getElementById("paymentModal")
+        );
+        paymentModal.hide();
+
+        // Hiển thị Modal thanh toán thành công
+        document.getElementById("successTicketId").textContent = ticketId;
+        document.getElementById("successPhone").textContent = phone;
+        document.getElementById("successFrom").textContent = from;
+        document.getElementById("successTo").textContent = to;
+        document.getElementById("successDate").textContent = date;
+        document.getElementById("successAmount").textContent =
+          parseInt(ticketPrice).toLocaleString("vi-VN") + " VND";
+        document.getElementById("successMethod").textContent =
+          paymentMethod === "qr_code"
+            ? "Mã QR"
+            : paymentMethod === "credit_card"
+              ? "Thẻ tín dụng"
+              : paymentMethod === "bank_transfer"
+                ? "Chuyển khoản ngân hàng"
+                : "Thanh toán tại nhà xe";
+        document.getElementById("successStatus").textContent =
+          "Trạng thái: Thanh toán thành công";
+
+        const successModal = new bootstrap.Modal(
+          document.getElementById("successModal")
+        );
+        successModal.show();
+
+        // Xóa thông tin khỏi localStorage
+        localStorage.removeItem("ticketPrice");
+        localStorage.removeItem("from");
+        localStorage.removeItem("to");
+        localStorage.removeItem("date");
+        localStorage.removeItem("selectedPaymentMethod");
+      });
+
+    // Xử lý khi nhấn "Xác nhận" trong Modal đang chờ nhà xe xác nhận
+    document
+      .getElementById("confirmWaitingBtn")
+      .addEventListener("click", function () {
+        const ticketId =
+          document.getElementById("waitingTicketId").textContent;
+        const paymentMethod = localStorage.getItem("selectedPaymentMethod");
+        const ticketPrice = localStorage.getItem("ticketPrice") || "100000";
+        const phone = document.getElementById("waitingPhone").textContent;
+        const from = document.getElementById("waitingFrom").textContent;
+        const to = document.getElementById("waitingTo").textContent;
+        const date = document.getElementById("waitingDate").textContent;
+
+        // Cập nhật trạng thái thanh toán trong localStorage
+        let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+        const booking = bookings.find((b) => b.ticketId === ticketId);
+        if (booking) {
+          booking.paymentStatus = "waiting_confirmation";
+          localStorage.setItem("bookings", JSON.stringify(bookings));
+        }
+
+        // Đóng Modal đang chờ
+        const waitingModal = bootstrap.Modal.getInstance(
+          document.getElementById("waitingConfirmationModal")
+        );
+        waitingModal.hide();
+
+        // Hiển thị Modal thanh toán thành công (với trạng thái chờ xác nhận)
+        document.getElementById("successTicketId").textContent = ticketId;
+        document.getElementById("successPhone").textContent = phone;
+        document.getElementById("successFrom").textContent = from;
+        document.getElementById("successTo").textContent = to;
+        document.getElementById("successDate").textContent = date;
+        document.getElementById("successAmount").textContent =
+          parseInt(ticketPrice).toLocaleString("vi-VN") + " VND";
+        document.getElementById("successMethod").textContent =
+          "Thanh toán tại nhà xe";
+        document.getElementById("successStatus").textContent =
+          "Trạng thái: Đang chờ nhà xe xác nhận";
+
+        const successModal = new bootstrap.Modal(
+          document.getElementById("successModal")
+        );
+        successModal.show();
+
+        // Xóa thông tin khỏi localStorage
+        localStorage.removeItem("ticketPrice");
+        localStorage.removeItem("from");
+        localStorage.removeItem("to");
+        localStorage.removeItem("date");
+        localStorage.removeItem("selectedPaymentMethod");
+      });
+  </script>
+</body>
+
+</html>
